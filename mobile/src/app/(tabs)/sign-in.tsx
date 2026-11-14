@@ -8,14 +8,40 @@ export default function SignInScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  function signIn() {
-    if (!email || !password) {
-      Alert.alert("Error", "Please fill in all fields.");
-      return;
-    }
-
-    Alert.alert("Sign In", "Authentication is not connected yet.");
+async function signIn() {
+  if (!email || !password) {
+    Alert.alert("Error", "Please fill in all fields.");
+    return;
   }
+
+  try {
+    const response = await fetch("http://172.20.10.4:8000/api/sign-in/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email: email,
+        password: password,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      Alert.alert("Success", "Signed in successfully.", [
+        {
+          text: "OK",
+          onPress: () => router.replace("/"),
+        },
+      ]);
+    } else {
+      Alert.alert("Sign In Failed", data.error || "Invalid details.");
+    }
+  } catch (error) {
+    Alert.alert("Error", "Could not connect to the server.");
+  }
+}
 
   return (
     <View style={styles.container}>

@@ -5,26 +5,54 @@ import { useRouter } from "expo-router";
 export default function RegisterScreen() {
   const router = useRouter();
 
-  const [name, setName] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  function register() {
-    if (!name || !email || !password || !confirmPassword) {
-      Alert.alert("Error", "Please fill in all fields.");
-      return;
-    }
 
-    if (password !== confirmPassword) {
-      Alert.alert("Error", "Passwords do not match.");
-      return;
-    }
-
-    Alert.alert("Register", "Account registration is not connected yet.");
-
-    console.log("REGISTER SCREEN OPENED");
+async function register() {
+  if (!firstName || !lastName || !email || !password || !confirmPassword) {
+    Alert.alert("Error", "Please fill in all fields.");
+    return;
   }
+
+  if (password !== confirmPassword) {
+    Alert.alert("Error", "Passwords do not match.");
+    return;
+  }
+
+  try {
+    const response = await fetch("http://172.20.10.4:8000/api/register/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        first_name: firstName,
+        last_name: lastName,
+        email: email,
+        password: password,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      Alert.alert("Success", "Account created successfully.", [
+        {
+          text: "OK",
+          onPress: () => router.replace("/sign-in"),
+        },
+      ]);
+    } else {
+      Alert.alert("Registration Failed", data.error || "Something went wrong.");
+    }
+  } catch (error) {
+    Alert.alert("Error", "Could not connect to the server.");
+  }
+}
 
 
   return (
@@ -35,10 +63,18 @@ export default function RegisterScreen() {
 
       <TextInput
         style={styles.input}
-        placeholder="Full Name"
+        placeholder="First Name"
         placeholderTextColor="#888"
-        value={name}
-        onChangeText={setName}
+        value={firstName}
+        onChangeText={setFirstName}
+      />
+
+      <TextInput
+        style={styles.input}
+        placeholder="Last Name"
+        placeholderTextColor="#888"
+        value={lastName}
+        onChangeText={setLastName}
       />
 
       <TextInput

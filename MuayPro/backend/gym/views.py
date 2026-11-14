@@ -8,6 +8,7 @@ from rest_framework.response import Response
 from .models import TrainingPlan, Gym
 from gymmanager.gemini_service import generate_training_plan
 from django.contrib.auth.models import User
+from django.contrib.auth import authenticate
 
 # looks for every fighters record in the database and then passes it to the template as a context variable called 'fighters'
 # then looks for a template called 'fighters.html' in the templates folder and renders it with the context variable 'fighters'
@@ -67,3 +68,41 @@ def create_training_plan(request):
         "title": training_plan.title,
         "training_plan": training_plan.plan_content
     }, status=201)
+
+
+@api_view(['POST'])
+def register(request):
+
+    first_name = request.data.get('first_name')
+    last_name = request.data.get('last_name')
+    email = request.data.get('email')
+    password = request.data.get('password')
+
+    if not first_name or not last_name or not email or not password:
+        return Response({"error": "All fields are required."}, status=400)
+
+    if User.objects.filter(username=email).exists():
+        return Response({"error": "An account with this email already exists."}, status=400)
+
+    user = User.objects.create_user(
+        username=email,
+        email=email,
+        password=password,
+        first_name=first_name,
+        last_name=last_name
+    )
+
+    return Response({"message": "Account created successfully."}, status=201)
+
+@api_view(['POST'])
+def sign_in(request):
+
+    email = request.data.get('email')
+    password = request.data.get('password')
+
+    user = authenticate(username=email, password=password)
+
+    if user is None:
+        return Response({"error": "Invalid email or password."}, status=400)
+
+    return Response({"message": "Signed in successfully."}, status=200)
