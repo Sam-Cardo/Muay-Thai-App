@@ -32,6 +32,13 @@ class Fighter(models.Model):
     height_feet = models.DecimalField(
         max_digits=4, decimal_places=2, null=True, blank=True
     )
+    weight_kg = models.DecimalField(
+        max_digits=5, decimal_places=2, null=True, blank=True
+    )
+    height_cm = models.DecimalField(
+        max_digits=5, decimal_places=2, null=True, blank=True
+    )
+    experience_level = models.CharField(max_length=20, default="Beginner")
     weight_class = models.CharField(max_length=50, blank=True)
     stance = models.CharField(max_length=50, blank=True)
     wins = models.IntegerField(default=0)

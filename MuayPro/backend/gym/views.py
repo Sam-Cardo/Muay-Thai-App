@@ -2,7 +2,7 @@ from django.shortcuts import render
 
 # imports
 from .models import Fighter
-
+from .serializers import FighterSerializer
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from .models import TrainingPlan, Gym
@@ -106,3 +106,25 @@ def sign_in(request):
         return Response({"error": "Invalid email or password."}, status=400)
 
     return Response({"message": "Signed in successfully."}, status=200)
+
+
+
+# Gets all fighters or creates a new fighter
+@api_view(['GET', 'POST'])
+def fighter_list(request):
+
+    # Gets all fighters from the database
+    if request.method == 'GET':
+        fighters = Fighter.objects.all()
+        serializer = FighterSerializer(fighters, many=True)
+        return Response(serializer.data)
+
+    # Creates a new fighter in the database
+    elif request.method == 'POST':
+        serializer = FighterSerializer(data=request.data)
+
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=201)
+
+        return Response(serializer.errors, status=400)

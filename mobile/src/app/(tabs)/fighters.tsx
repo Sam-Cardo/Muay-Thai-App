@@ -1,61 +1,92 @@
 
 import { View, Text, StyleSheet, ScrollView, Pressable, Alert } from "react-native";
+import { useRouter, useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
+
+const API_URL = "http://172.20.10.4:8000";
+
+type Fighter = {
+  id: number;
+  name: string;
+  wins: number;
+  losses: number;
+  draws: number;
+  weight_kg: number | null;
+};
 
 export default function FightersScreen() {
+  const router = useRouter();
+  const [fighters, setFighters] = useState<Fighter[]>([]);
+
+  // Gets fighters from the Django API
+  const getFighters = async () => {
+    try {
+      const response = await fetch(`${API_URL}/api/fighters/`);
+
+      if (!response.ok) {
+        Alert.alert("Error", "Could not retrieve fighters.");
+        return;
+      }
+
+      const data = await response.json();
+      setFighters(data);
+    } catch (error) {
+      Alert.alert("Connection Error", "Could not connect to the server.");
+    }
+  };
+
+  // Refreshes the fighter list whenever this page is opened
+  useFocusEffect(
+    useCallback(() => {
+      getFighters();
+    }, [])
+  );
+
   return (
-
     <View style={styles.container}>
-
       <Text style={styles.title}>Fighters Roster</Text>
 
       <ScrollView>
-        {/* Fighter Cards */}
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>John Smith</Text>
-          <Text>Record: 12 Wins - 3 Losses</Text>
-          <Text>Weight Class: 67 KG</Text>
+        {fighters.map((fighter) => (
+          <View key={fighter.id} style={styles.card}>
+            <Text style={styles.cardTitle}>{fighter.name}</Text>
 
-          {/* View Profile Button with a alert when pressed */}
-          <Pressable
-            style={styles.button}
-            onPress={() => Alert.alert("John Smith Profile")}
-          >
-            <Text style={styles.buttonText}>View Profile</Text>
-          </Pressable>
-        </View>
+            <Text>
+              Record: {fighter.wins} Wins - {fighter.losses} Losses - {fighter.draws} Draws
+            </Text>
 
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>Mike Brown</Text>
-          <Text>Record: 8 Wins - 2 Losses</Text>
-          <Text>Weight Class: 75 KG</Text>
+            <Text>
+              Weight: {fighter.weight_kg ?? "Not specified"} KG
+            </Text>
 
-          {/* When View Profile is pressed it alerts the user */}
-          <Pressable
-            style={styles.button}
-            onPress={() => Alert.alert("Mike Brown Profile")}
-          >
-            <Text style={styles.buttonText}>View Profile</Text>
-          </Pressable>
-        </View>
+            <Pressable
+              style={styles.button}
+              onPress={() => Alert.alert(`${fighter.name} Profile`)}
+            >
+              <Text style={styles.buttonText}>View Profile</Text>
+            </Pressable>
+          </View>
+        ))}
 
-        {/* Add Fighter Button with alert when pressed */}
+        {fighters.length === 0 && (
+          <Text style={styles.emptyText}>No fighters have been added yet.</Text>
+        )}
+
         <Pressable
           style={styles.button}
-          onPress={() => Alert.alert("Add Fighter")}
+          onPress={() => router.push("/add-fighter")}
         >
           <Text style={styles.buttonText}>+ Add Fighter</Text>
         </Pressable>
       </ScrollView>
     </View>
-
   );
 }
 
-{/* Styles */}
 const styles = StyleSheet.create({
   container: {
-    flex: 1, 
-    padding: 15, 
+    flex: 1,
+    padding: 15,
     paddingTop: 60,
     backgroundColor: "#111",
   },
@@ -84,5 +115,9 @@ const styles = StyleSheet.create({
   buttonText: {
     color: "#fff",
     fontWeight: "bold",
+  },
+  emptyText: {
+    color: "#aaa",
+    marginVertical: 15,
   },
 });
