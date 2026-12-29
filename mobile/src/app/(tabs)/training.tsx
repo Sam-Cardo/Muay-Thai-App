@@ -2,6 +2,7 @@
 import { View, Text, StyleSheet, ScrollView, Pressable, Alert } from "react-native";
 import NavigationMenu from "../../components/NavigationMenu";
 
+// Schedule screen that displays the training sessions for the week, allowing users to view session details and take attendance.
 export default function ScheduleScreen() {
   return (
     <View style={styles.container}>

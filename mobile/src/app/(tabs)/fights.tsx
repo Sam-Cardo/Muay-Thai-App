@@ -2,6 +2,7 @@
 import { View, Text, StyleSheet, ScrollView, Pressable, Alert } from "react-native";
 import NavigationMenu from "../../components/NavigationMenu";
 
+// Fight Management screen that displays upcoming fights, coach feedback, and fight videos.
 export default function FightManagementScreen() {
   return (
     <View style={styles.container}>

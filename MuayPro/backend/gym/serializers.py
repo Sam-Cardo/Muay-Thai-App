@@ -3,6 +3,7 @@ from rest_framework import serializers
 from .models import Fighter
 
 # converts fighter model into json so my react navtive app can send and receive fighter infomation.
+# and acts like a bridge between my django backend and my react native frontend.
 class FighterSerializer(serializers.ModelSerializer):
 
     class Meta:

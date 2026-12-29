@@ -10,47 +10,36 @@ from gymmanager.gemini_service import generate_training_plan
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate
 
-# looks for every fighters record in the database and then passes it to the template as a context variable called 'fighters'
-# then looks for a template called 'fighters.html' in the templates folder and renders it with the context variable 'fighters'
+# Fighters view that renders the fighters.html template with all fighters from the database.
 def fighters(request):
     fighters = Fighter.objects.all()
     return render(request, 'fighters.html', {'fighters': fighters})
 
-# This looks for home.html in the templates folder and renders it with no context variables.
+# Home view that renders the home.html template.
 def home(request):
     return render(request, 'home.html')
 
-# This looks for schedule.html in the templates folder and renders it with a context variable called 'schedule' which is a list of all the bouts in the database.
+# Schedule view that renders the schedule.html template with all schedule from the database.
 def schedule(request):
     return render(request, 'schedule.html', {'schedule': schedule}) 
 
-# This looks for bouts.html in the templates folder and renders it with a context variable called 'bouts' which is a list of all the bouts in the database.
+# Bouts view that renders the bouts.html template with all bouts from the database.
 def bouts(request):
     return render(request, 'bouts.html', {'bouts': bouts})
 
-# makes sure it only accepts post requests 
+# API view to create a training plan based on fighter data. It generates a training plan using the Grok API and saves it to the database.
 @api_view(['POST'])
 
 def create_training_plan(request):
-
-    # gets fighter infomation from the entered infomation and stores it in a variable called fighter_data
     fighter_data = request.data
-
-    # calls the generate_training_plan function from the gemini_service.py file and passes the fighter_data to it. The returned plan is stored in a variable called plan.
     plan = generate_training_plan(fighter_data)
-
-    # Get the coach and gym from the database.  
     coach = User.objects.first()
     gym = Gym.objects.first()
 
-    # Check that a coach and gym exist if not, return an error response with a 400 status code.
     if not coach or not gym:
         return Response({
             "error": "A coach and gym must exist before saving a plan."
         }, status=400)
-
-    # Save the training plan to the database with the coach, gym, title, goal, generated_by_ai, plan_content, and status fields. 
-    # The title is generated using the fighter's name and the goal is taken from the fighter_data. 
 
     training_plan = TrainingPlan.objects.create(
         coach=coach,
@@ -62,7 +51,6 @@ def create_training_plan(request):
         status="draft"
     )
 
-# returns a response with the training plan's id, title, and plan_content in JSON format with a 201 status code.
     return Response({
         "id": training_plan.id,
         "title": training_plan.title,
@@ -70,6 +58,7 @@ def create_training_plan(request):
     }, status=201)
 
 
+# API view to register a new user. It checks if all required fields are provided and if the email is unique before creating a new user account.
 @api_view(['POST'])
 def register(request):
 
@@ -94,6 +83,7 @@ def register(request):
 
     return Response({"message": "Account created successfully."}, status=201)
 
+# API view to sign in a user. It authenticates the user based on the provided email and password.
 @api_view(['POST'])
 def sign_in(request):
 
@@ -109,22 +99,32 @@ def sign_in(request):
 
 
 
-# Gets all fighters or creates a new fighter
+# API view to list all fighters or create a new fighter. It handles GET requests to retrieve all fighters and POST requests to create a new fighter.
 @api_view(['GET', 'POST'])
 def fighter_list(request):
 
-    # Gets all fighters from the database
     if request.method == 'GET':
         fighters = Fighter.objects.all()
         serializer = FighterSerializer(fighters, many=True)
         return Response(serializer.data)
 
-    # Creates a new fighter in the database
-    elif request.method == 'POST':
-        serializer = FighterSerializer(data=request.data)
+    serializer = FighterSerializer(data=request.data)
 
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=201)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=201)
 
-        return Response(serializer.errors, status=400)
+    return Response(serializer.errors, status=400)
+
+
+# API view to retrieve, update, or delete a specific fighter based on their primary key (pk). It handles GET, PUT, and DELETE requests.
+@api_view(['GET'])
+def fighter_detail(request, pk):
+
+    try:
+        fighter = Fighter.objects.get(pk=pk)
+    except Fighter.DoesNotExist:
+        return Response({"error": "Fighter not found."}, status=404)
+
+    serializer = FighterSerializer(fighter)
+    return Response(serializer.data)

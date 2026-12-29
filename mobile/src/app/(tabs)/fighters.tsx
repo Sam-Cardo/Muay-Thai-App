@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, ScrollView, Pressable, Alert } from "react-nati
 import { useRouter, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 
-const API_URL = "http://172.20.10.4:8000";
+const API_URL = "http://10.0.0.34:8000";
 
 type Fighter = {
   id: number;
@@ -14,6 +14,7 @@ type Fighter = {
   weight_kg: number | null;
 };
 
+// Fighters screen that displays a list of fighters and allows navigation to their profiles or adding new fighters.
 export default function FightersScreen() {
   const router = useRouter();
   const [fighters, setFighters] = useState<Fighter[]>([]);
@@ -42,6 +43,7 @@ export default function FightersScreen() {
     }, [])
   );
 
+  // Renders the fighters list and navigation buttons
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Fighters Roster</Text>
@@ -61,7 +63,12 @@ export default function FightersScreen() {
 
             <Pressable
               style={styles.button}
-              onPress={() => Alert.alert(`${fighter.name} Profile`)}
+              onPress={() =>
+                router.push({
+                  pathname: "/fighter-profile",
+                  params: { id: fighter.id },
+                })
+              }
             >
               <Text style={styles.buttonText}>View Profile</Text>
             </Pressable>
@@ -83,6 +90,7 @@ export default function FightersScreen() {
   );
 }
 
+// Styles for the Fighters screen
 const styles = StyleSheet.create({
   container: {
     flex: 1,

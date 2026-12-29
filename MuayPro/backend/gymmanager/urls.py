@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.urls import path
 from gym import views
 
+# This is the URL configuration for the gymmanager project. It maps URLs to views in the gym app. 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('fighters/', views.fighters),
@@ -28,4 +29,5 @@ urlpatterns = [
     path('api/register/', views.register),
     path('api/sign-in/', views.sign_in),
     path('api/fighters/', views.fighter_list),
+    path('api/fighters/<int:pk>/', views.fighter_detail), # django needs a whole number and uses a primary key to identify the fighter needed.
 ]   

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<debugInfo>
+    <manifest filename="C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\manifest.xml"/>
+    <pcToLineNum>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorApp.mc" id="1" lineNum="4" parent="globals/HeartbeatMonitorApp" pc="268435457" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="2" lineNum="6" parent="globals/HeartbeatMonitorView" pc="268435469" symbol="&lt;init&gt;"/>
+        <entry filename="c:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\gen\\006-B4426-00\\source\\Rez.mcgen" id="3" lineNum="7" parent="globals/Rez" pc="268435481" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorApp.mc" id="4" lineNum="10" parent="globals/HeartbeatMonitorApp" pc="268435501" symbol="getInitialView"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorApp.mc" id="4" lineNum="11" parent="globals/HeartbeatMonitorApp" pc="268435503" symbol="getInitialView"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorApp.mc" id="5" lineNum="6" parent="globals/HeartbeatMonitorApp" pc="268435529" symbol="initialize"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorApp.mc" id="5" lineNum="7" parent="globals/HeartbeatMonitorApp" pc="268435531" symbol="initialize"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="15" parent="globals/HeartbeatMonitorView" pc="268435544" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="16" parent="globals/HeartbeatMonitorView" pc="268435547" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="18" parent="globals/HeartbeatMonitorView" pc="268435555" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="19" parent="globals/HeartbeatMonitorView" pc="268435561" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="22" parent="globals/HeartbeatMonitorView" pc="268435567" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="23" parent="globals/HeartbeatMonitorView" pc="268435571" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="25" parent="globals/HeartbeatMonitorView" pc="268435578" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="26" parent="globals/HeartbeatMonitorView" pc="268435587" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="27" parent="globals/HeartbeatMonitorView" pc="268435591" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="28" parent="globals/HeartbeatMonitorView" pc="268435601" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="29" parent="globals/HeartbeatMonitorView" pc="268435610" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="30" parent="globals/HeartbeatMonitorView" pc="268435614" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="31" parent="globals/HeartbeatMonitorView" pc="268435624" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="32" parent="globals/HeartbeatMonitorView" pc="268435632" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="33" parent="globals/HeartbeatMonitorView" pc="268435636" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="36" parent="globals/HeartbeatMonitorView" pc="268435643" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="37" parent="globals/HeartbeatMonitorView" pc="268435654" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="42" parent="globals/HeartbeatMonitorView" pc="268435701" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="6" lineNum="44" parent="globals/HeartbeatMonitorView" pc="268435710" symbol="compute"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="7" lineNum="10" parent="globals/HeartbeatMonitorView" pc="268435713" symbol="initialize"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="7" lineNum="11" parent="globals/HeartbeatMonitorView" pc="268435715" symbol="initialize"/>
+        <entry filename="C:\\Projects\\Muay Thai App\\mobile\\src\\app\\(tabs)\\HeartbeatMonitor\\source\\HeartbeatMonitorView.mc" id="7" lineNum="12" parent="globals/HeartbeatMonitorView" pc="268435727" symbol="initialize"/>
+    </pcToLineNum>
+    <symbolTable>
+        <entry id="8388639" module="true" symbol="Graphics"/>
+        <entry id="8388632" method="true" symbol="&lt;init&gt;"/>
+        <entry field="true" id="8388611" module="true" symbol="Toybox"/>
+        <entry field="true" id="9" symbol="AppName"/>
+        <entry id="4" module="true" symbol="globals/Rez/Strings"/>
+        <entry id="8388631" module="true" symbol="Activity"/>
+        <entry id="8388648" module="true" symbol="WatchUi"/>
+        <entry id="2" module="true" symbol="globals/Rez"/>
+        <entry id="6" object="true" symbol="HeartbeatMonitorView"/>
+        <entry field="true" id="7" symbol="previousZone"/>
+        <entry id="8388771" module="true" object="true" symbol="Drawables"/>
+        <entry id="8389137" method="true" symbol="compute"/>
+        <entry id="3" module="true" symbol="globals/Rez/Drawables"/>
+        <entry id="8388769" module="true" object="true" symbol="Rez"/>
+        <entry id="5" object="true" symbol="HeartbeatMonitorApp"/>
+        <entry id="8388640" module="true" symbol="Lang"/>
+        <entry field="true" id="8" symbol="LauncherIcon"/>
+        <entry id="8388610" symbol="statics"/>
+        <entry id="8389350" module="true" symbol="globals"/>
+        <entry id="8388770" module="true" object="true" symbol="Strings"/>
+        <entry id="8388702" method="true" symbol="initialize"/>
+        <entry id="8389280" method="true" symbol="getInitialView"/>
+        <entry id="8388636" module="true" symbol="Attention"/>
+        <entry id="8388635" module="true" symbol="Application"/>
+    </symbolTable>
+    <localVars>
+        <entry arg="true" endPc="268435712" name="info" stackId="1" startPc="268435544"/>
+        <entry endPc="268435712" name="heartRate" stackId="2" startPc="268435547"/>
+        <entry endPc="268435712" name="zone" stackId="3" startPc="268435547"/>
+        <entry endPc="268435712" name="message" stackId="4" startPc="268435547"/>
+    </localVars>
+    <deviceInfo deviceVersion="3d0fb192a2cf01699aefd0f384af3f527e5885bd" partNumber="006-B4426-00"/>
+    <annotations>
+        <annotationEntry annotation="initialized" class="Drawables" module="globals/Rez" symbol="LauncherIcon"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="AppName"/>
+    </annotations>
+    <dataEntryOffsetMappings>
+        <dataEntry label="globals" offset="49" parentId="" symbolId="globals" type="module"/>
+        <dataEntry label="globals/HeartbeatMonitorApp" offset="107" parentId="globals" symbolId="HeartbeatMonitorApp" type="class"/>
+        <dataEntry label="globals/HeartbeatMonitorView" offset="160" parentId="globals" symbolId="HeartbeatMonitorView" type="class"/>
+        <dataEntry label="globals/Rez" offset="222" parentId="globals" symbolId="Rez" type="module"/>
+        <dataEntry label="globals/Rez/Drawables" offset="266" parentId="Rez" symbolId="Drawables" type="module"/>
+        <dataEntry label="globals/Rez/Strings" offset="301" parentId="Rez" symbolId="Strings" type="module"/>
+    </dataEntryOffsetMappings>
+    <functions>
+        <functionEntry accessMode="public" endPc="268435468" name="&lt;init&gt;" parent="HeartbeatMonitorApp" startPc="268435457">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435480" name="&lt;init&gt;" parent="HeartbeatMonitorView" startPc="268435469">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435500" name="&lt;init&gt;" parent="Rez" startPc="268435481">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435528" name="getInitialView" parent="HeartbeatMonitorApp" startPc="268435501">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435543" name="initialize" parent="HeartbeatMonitorApp" startPc="268435529">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435712" name="compute" parent="HeartbeatMonitorView" startPc="268435544">
+            <param id="info"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435739" name="initialize" parent="HeartbeatMonitorView" startPc="268435713">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Drawables">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Strings">
+            <documentation/>
+        </functionEntry>
+    </functions>
+</debugInfo>

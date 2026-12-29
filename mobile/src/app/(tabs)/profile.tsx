@@ -2,6 +2,7 @@
 import { View, Text, StyleSheet, ScrollView, Pressable, Alert } from "react-native";
 import NavigationMenu from "../../components/NavigationMenu";
 
+// Fighter Profile screen that displays detailed information about a specific fighter, including their stats, training consistency, coach feedback, and recent progress.
 export default function FighterProfileScreen() {
   return (
 

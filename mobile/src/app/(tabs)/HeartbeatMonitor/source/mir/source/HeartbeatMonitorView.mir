@@ -1,0 +1,182 @@
+[ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Activity,1,14,22]; ]
+import Toybox.Activity;
+[ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Lang,2,14,18]; ]
+import Toybox.Lang;
+[ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [WatchUi,3,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc"; @line = 4; @symbol_importdef<0> = [Toybox,4,7,13]; @symbol_importdef<1> = [Attention,4,14,23]; ]
+import Toybox.Attention;
+[ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc"; @line = 6; @symbol_classdef = [HeartbeatMonitorView,6,6,26]; @symbol_extends<0> = [WatchUi,6,35,42]; @symbol_extends<1> = [SimpleDataField,6,43,58]; ]
+class HeartbeatMonitorView extends WatchUi.SimpleDataField {
+    [ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc"; @line = 6; ]
+    <init> {
+    }
+    [ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc"; @line = 6; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc"; @line = 8; @position = 8; @symbol_vardef = [previousZone,8,8,20]; ]
+    var previousZone = 0;
+    [ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc"; @line = 10; @symbol_functiondef = [initialize,10,13,23]; ]
+    function initialize() as Void {
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_10_26_13_4_start:
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 11 8 ]
+        symbol [ SimpleDataField %tmp.2 11 8 23 ];
+        %tmp.2 = getv ? :SimpleDataField;
+        symbol [ initialize %tmp.3 11 24 34 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 12 8 ]
+        %tmp.4 = "Heart Rate";
+        symbol [ label ? 12 8 13 ];
+        putv self :label %tmp.4;
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_10_26_13_4_stop:
+    }
+    [ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc"; @line = 15; @symbol_functiondef = [compute,15,13,20]; @symbol_param<0> = [info,15,21,25]; @symbol_param<0>_type<0> = [Activity,15,29,37]; @symbol_param<0>_type<1> = [Info,15,38,42]; ]
+    function compute(info as Activity.Info) {
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_15_44_45_4_start:
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 16 8 ]
+        [ "C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_15_44_45_4_start" "C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_15_44_45_4_stop" ]
+        %heartRate.1 = local;
+        symbol [ heartRate %heartRate.1 16 12 21 ];
+        %tmp.1 = lgetv %info;
+        symbol [ info %tmp.1 16 24 28 ];
+        symbol [ currentHeartRate %tmp.2 16 29 45 ];
+        %tmp.2 = getv %tmp.1 :currentHeartRate;
+        lputv %heartRate.1 %tmp.2;
+        symbol [ heartRate %heartRate.1 16 12 21 ];
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 18 8 ]
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_18_8_20_8_if_stmt:
+        %tmp.3 = lgetv %heartRate.1;
+        symbol [ heartRate %tmp.3 18 12 21 ];
+        %tmp.4 = null;
+        %tmp.5 = eq %tmp.3 %tmp.4;
+        bf %tmp.5 @C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_18_8_20_8_if_end;
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_18_8_20_8_if_true:
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_18_31_20_8_start:
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 19 12 ]
+        %tmp.6 = "Waiting...";
+        ret %tmp.6;
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_18_31_20_8_stop:
+        goto @C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_18_8_20_8_if_end;
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_18_8_20_8_if_end:
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 22 8 ]
+        [ "C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_15_44_45_4_start" "C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_15_44_45_4_stop" ]
+        %zone.2 = local;
+        symbol [ zone %zone.2 22 12 16 ];
+        %tmp.7 = 1;
+        lputv %zone.2 %tmp.7;
+        symbol [ zone %zone.2 22 12 16 ];
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 23 8 ]
+        [ "C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_15_44_45_4_start" "C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_15_44_45_4_stop" ]
+        %message.3 = local;
+        symbol [ message %message.3 23 12 19 ];
+        %tmp.8 = "Let's get moving!";
+        lputv %message.3 %tmp.8;
+        symbol [ message %message.3 23 12 19 ];
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 25 8 ]
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_25_8_34_8_if_stmt:
+        %tmp.9 = lgetv %heartRate.1;
+        symbol [ heartRate %tmp.9 25 12 21 ];
+        %tmp.10 = 160;
+        %tmp.11 = gte %tmp.9 %tmp.10;
+        bf %tmp.11 @C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_25_8_34_8_if_false;
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_25_8_34_8_if_true:
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_25_30_28_8_start:
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 26 12 ]
+        %tmp.12 = 4;
+        lputv %zone.2 %tmp.12;
+        symbol [ zone %zone.2 26 12 16 ];
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 27 12 ]
+        %tmp.13 = "BEAST MODE!";
+        lputv %message.3 %tmp.13;
+        symbol [ message %message.3 27 12 19 ];
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_25_30_28_8_stop:
+        goto @C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_25_8_34_8_if_end;
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_25_8_34_8_if_false:
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 28 15 ]
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_28_15_34_8_if_stmt:
+        %tmp.14 = lgetv %heartRate.1;
+        symbol [ heartRate %tmp.14 28 19 28 ];
+        %tmp.15 = 140;
+        %tmp.16 = gte %tmp.14 %tmp.15;
+        bf %tmp.16 @C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_28_15_34_8_if_false;
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_28_15_34_8_if_true:
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_28_37_31_8_start:
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 29 12 ]
+        %tmp.17 = 3;
+        lputv %zone.2 %tmp.17;
+        symbol [ zone %zone.2 29 12 16 ];
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 30 12 ]
+        %tmp.18 = "TIME TO GET INTENSE!";
+        lputv %message.3 %tmp.18;
+        symbol [ message %message.3 30 12 19 ];
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_28_37_31_8_stop:
+        goto @C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_28_15_34_8_if_end;
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_28_15_34_8_if_false:
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 31 15 ]
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_31_15_34_8_if_stmt:
+        %tmp.19 = lgetv %heartRate.1;
+        symbol [ heartRate %tmp.19 31 19 28 ];
+        %tmp.20 = 120;
+        %tmp.21 = gte %tmp.19 %tmp.20;
+        bf %tmp.21 @C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_31_15_34_8_if_end;
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_31_15_34_8_if_true:
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_31_37_34_8_start:
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 32 12 ]
+        %tmp.22 = 2;
+        lputv %zone.2 %tmp.22;
+        symbol [ zone %zone.2 32 12 16 ];
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 33 12 ]
+        %tmp.23 = "Keep pushing!";
+        lputv %message.3 %tmp.23;
+        symbol [ message %message.3 33 12 19 ];
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_31_37_34_8_stop:
+        goto @C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_31_15_34_8_if_end;
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_31_15_34_8_if_end:
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_28_15_34_8_if_end:
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_25_8_34_8_if_end:
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 36 8 ]
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_36_8_40_8_if_stmt:
+        %tmp.24 = lgetv %zone.2;
+        symbol [ zone %tmp.24 36 12 16 ];
+        symbol [ previousZone %tmp.26 36 20 32 ];
+        %tmp.26 = getv ? :previousZone;
+        %tmp.27 = ne %tmp.24 %tmp.26;
+        bf %tmp.27 @C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_36_8_40_8_if_end;
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_36_8_40_8_if_true:
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_36_34_40_8_start:
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 37 12 ]
+        symbol [ Attention %tmp.28 37 12 21 ];
+        %tmp.28 = getm $.Toybox.Attention;
+        symbol [ vibrate %tmp.29 37 22 29 ];
+        %tmp.29 = getv function %tmp.28 :vibrate;
+        %tmp.30 = newa 1;
+        symbol [ Attention %tmp.33 38 20 29 ];
+        %tmp.33 = getm $.Toybox.Attention;
+        symbol [ VibeProfile %tmp.34 38 30 41 ];
+        %tmp.34 = getv function ? %tmp.33 :VibeProfile;
+        %tmp.35 = 100;
+        %tmp.36 = 500;
+        %tmp.31 = newc %tmp.34 (%tmp.35, %tmp.36);
+        %tmp.37 = dup %tmp.30;
+        %tmp.38 = aputv %tmp.37 0 %tmp.31;
+        invoke %tmp.28 %tmp.29(%tmp.38);
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_36_34_40_8_stop:
+        goto @C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_36_8_40_8_if_end;
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_36_8_40_8_if_end:
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 42 8 ]
+        %tmp.39 = lgetv %zone.2;
+        symbol [ zone %tmp.39 42 23 27 ];
+        symbol [ previousZone ? 42 8 20 ];
+        putv self :previousZone %tmp.39;
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc" 44 8 ]
+        %tmp.40 = lgetv %message.3;
+        symbol [ message %tmp.40 44 15 22 ];
+        ret %tmp.40;
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorView_mc_15_44_45_4_stop:
+    }
+}
+[ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorView.mc"; @line = 1; ]
+<init> {
+}

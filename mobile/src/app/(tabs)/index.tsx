@@ -2,6 +2,7 @@
 import { View, Text, StyleSheet, ScrollView, Pressable } from "react-native";
 import { useRouter } from "expo-router";
 
+// Dashboard screen that displays an overview of the gym's statistics, quick actions, and weekly training schedule.
 export default function DashboardScreen() {
   const router = useRouter();
 

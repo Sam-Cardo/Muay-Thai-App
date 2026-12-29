@@ -1,0 +1,41 @@
+[ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorApp.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Application,1,14,25]; ]
+import Toybox.Application;
+[ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorApp.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [WatchUi,2,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorApp.mc"; @line = 4; @symbol_classdef = [HeartbeatMonitorApp,4,6,25]; @symbol_extends<0> = [Application,4,34,45]; @symbol_extends<1> = [AppBase,4,46,53]; ]
+class HeartbeatMonitorApp extends Application.AppBase {
+    [ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorApp.mc"; @line = 4; ]
+    <init> {
+    }
+    [ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorApp.mc"; @line = 4; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorApp.mc"; @line = 6; @symbol_functiondef = [initialize,6,13,23]; ]
+    function initialize() as Void {
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorApp_mc_6_26_8_4_start:
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorApp.mc" 7 8 ]
+        symbol [ AppBase %tmp.2 7 8 15 ];
+        %tmp.2 = getv ? :AppBase;
+        symbol [ initialize %tmp.3 7 16 26 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorApp_mc_6_26_8_4_stop:
+    }
+    [ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorApp.mc"; @line = 10; @symbol_functiondef = [getInitialView,10,13,27]; ]
+    function getInitialView() {
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorApp_mc_10_30_12_4_start:
+[ "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorApp.mc" 11 8 ]
+        %tmp.1 = newa 1;
+        symbol [ HeartbeatMonitorView %tmp.5 11 20 40 ];
+        %tmp.5 = getv ? :HeartbeatMonitorView;
+        %tmp.2 = newc %tmp.5 ();
+        %tmp.6 = dup %tmp.1;
+        %tmp.7 = aputv %tmp.6 0 %tmp.2;
+        ret %tmp.7;
+C__Projects_Muay_Thai_App_mobile_src_app__tabs__HeartbeatMonitor_source_HeartbeatMonitorApp_mc_10_30_12_4_stop:
+    }
+}
+[ @file = "C:\Projects\Muay Thai App\mobile\src\app\(tabs)\HeartbeatMonitor\source\HeartbeatMonitorApp.mc"; @line = 1; ]
+<init> {
+}

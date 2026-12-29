@@ -2,11 +2,12 @@ import { useState } from "react";
 import { View, Text, TextInput, Pressable, StyleSheet, Alert } from "react-native";
 import { useRouter } from "expo-router";
 
+// Sign In screen that allows users to authenticate with their email and password using the Django backend.
 export default function SignInScreen() {
   const router = useRouter();
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("Email:");
+  const [password, setPassword] = useState("Password:");
 
 async function signIn() {
   if (!email || !password) {
@@ -15,7 +16,7 @@ async function signIn() {
   }
 
   try {
-    const response = await fetch("http://172.20.10.4:8000/api/sign-in/", {
+    const response = await fetch("http://10.0.0.34:8000/api/sign-in/", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

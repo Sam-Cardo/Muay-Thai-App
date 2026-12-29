@@ -15,9 +15,9 @@ export default function AddFighterScreen() {
   const [wins, setWins] = useState("0");
   const [losses, setLosses] = useState("0");
   const [draws, setDraws] = useState("0");
-  const API_URL = "http://172.20.10.4:8000";
+  const API_URL = "http://10.0.0.34:8000";
 
-
+// Function to save the fighter's details to the Django backend
 const saveFighter = async () => {
   if (!firstName || !lastName || !dateOfBirth || !weight || !height) {
     Alert.alert("Missing Information", "Please fill in all required fields.");

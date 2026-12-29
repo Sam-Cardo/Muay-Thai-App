@@ -2,6 +2,8 @@ import { useState } from "react";
 import { View, Text, TextInput, Pressable, StyleSheet, Alert } from "react-native";
 import { useRouter } from "expo-router";
 
+// Register screen that allows users to create a new account by providing their first name, last name, email, and password. 
+// The registration details are sent to the Django backend for account creation.
 export default function RegisterScreen() {
   const router = useRouter();
 
@@ -24,7 +26,7 @@ async function register() {
   }
 
   try {
-    const response = await fetch("http://172.20.10.4:8000/api/register/", {
+    const response = await fetch("http://10.0.0.34:8000/api/register/", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
