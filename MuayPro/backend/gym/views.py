@@ -30,6 +30,8 @@ def bouts(request):
 # API view to create a training plan based on fighter data. It generates a training plan using the Grok API and saves it to the database.
 @api_view(['POST'])
 
+# This function handles the creation of a training plan for a fighter. It takes the fighter's data from the request, generates a training plan using the Grok API, 
+# and saves it to the database. It also checks if a coach and gym exist before saving the plan.
 def create_training_plan(request):
     fighter_data = request.data
     plan = generate_training_plan(fighter_data)
@@ -62,6 +64,9 @@ def create_training_plan(request):
 @api_view(['POST'])
 def register(request):
 
+# retrieves the first name, last name, email, and password from the request data. It checks if any of these fields are missing and returns an error response if so.
+# It also checks if a user with the provided email already exists in the database. If all validations pass, 
+# it creates a new user account using Django's built-in User model and returns a success message.
     first_name = request.data.get('first_name')
     last_name = request.data.get('last_name')
     email = request.data.get('email')
@@ -87,6 +92,8 @@ def register(request):
 @api_view(['POST'])
 def sign_in(request):
 
+# retrieves the email and password from the request data and attempts to authenticate the user using Django's built-in authentication system.
+# If authentication fails, it returns an error response; otherwise, it returns a success message.
     email = request.data.get('email')
     password = request.data.get('password')
 
@@ -99,15 +106,18 @@ def sign_in(request):
 
 
 
-# API view to list all fighters or create a new fighter. It handles GET requests to retrieve all fighters and POST requests to create a new fighter.
+# API view to list all fighters or create a new fighter.
+# It handles GET requests to retrieve all fighters and POST requests to create a new fighter.
 @api_view(['GET', 'POST'])
 def fighter_list(request):
 
+    # Handles GET requests to retrieve all fighters.
     if request.method == 'GET':
         fighters = Fighter.objects.all()
         serializer = FighterSerializer(fighters, many=True)
         return Response(serializer.data)
 
+    # Handles POST requests to create a new fighter.
     serializer = FighterSerializer(data=request.data)
 
     if serializer.is_valid():
@@ -116,15 +126,37 @@ def fighter_list(request):
 
     return Response(serializer.errors, status=400)
 
-
-# API view to retrieve, update, or delete a specific fighter based on their primary key (pk). It handles GET, PUT, and DELETE requests.
-@api_view(['GET'])
+# API view to retrieve, update, or delete a specific fighter.
+@api_view(['GET', 'PUT', 'PATCH', 'DELETE'])
 def fighter_detail(request, pk):
 
+# tries to get the fighter with the given primary key (pk) from the database. If the fighter does not exist, it returns a 404 error response.
     try:
         fighter = Fighter.objects.get(pk=pk)
     except Fighter.DoesNotExist:
         return Response({"error": "Fighter not found."}, status=404)
 
-    serializer = FighterSerializer(fighter)
-    return Response(serializer.data)
+# handles GET requests to retrieve the details of a specific fighter. It serializes the fighter object and returns the serialized data as a JSON response.
+    if request.method == 'GET':
+        serializer = FighterSerializer(fighter)
+        return Response(serializer.data)
+
+# handles PUT and PATCH requests to update the details of a specific fighter. It uses the FighterSerializer to validate and save the updated data. 
+# If the data is valid, it saves the changes and returns the updated fighter data. If not, it returns validation errors with a 400 status code.
+    if request.method == 'PUT' or request.method == 'PATCH':
+        serializer = FighterSerializer(
+            fighter,
+            data=request.data,
+            partial=request.method == 'PATCH'
+        )
+
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+
+        return Response(serializer.errors, status=400)
+
+# handles DELETE requests to delete a specific fighter from the database. If the fighter is successfully deleted, it returns a 204 No Content status code.
+    if request.method == 'DELETE':
+        fighter.delete()
+        return Response(status=204)

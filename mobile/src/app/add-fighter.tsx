@@ -24,6 +24,7 @@ const saveFighter = async () => {
     return;
   }
 
+  // A try-catch block to handle the API request and response so that we can alert the user if there is an error or if the fighter was saved successfully.
   try {
     const response = await fetch(`${API_URL}/api/fighters/`, {
       method: "POST",
@@ -55,7 +56,7 @@ const saveFighter = async () => {
   }
 };
 
-
+// Render the form for adding a new fighter
   return (
     <View style={styles.container}>
       <ScrollView>
@@ -149,6 +150,7 @@ const saveFighter = async () => {
   );
 }
 
+// Styles for the Add Fighter screen
 const styles = StyleSheet.create({
   container: {
     flex: 1,

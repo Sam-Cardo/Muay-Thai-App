@@ -5,6 +5,7 @@ import { useCallback, useState } from "react";
 
 const API_URL = "http://10.0.0.34:8000";
 
+// Type definition for a Fighter object
 type Fighter = {
   id: number;
   name: string;
@@ -36,6 +37,47 @@ export default function FightersScreen() {
     }
   };
 
+  // Deletes a fighter from the Django database 
+function deleteFighter(id: number) {
+  Alert.alert(
+    "Delete Fighter",
+    "Are you sure you want to delete this fighter?", // Confirmation alert before deleting a fighter
+    [
+      {
+        text: "Cancel", // alert button to cancel the deletion
+        style: "cancel",
+      },
+      {
+        text: "Delete", // alert button to confirm the deletion
+        style: "destructive",
+
+        // When the user confirms the deletion, this function sends a DELETE request to the Django API to remove the fighter from the database.
+        // If successful, it refreshes the list of fighters. If there's an error, it alerts the user.
+        onPress: async () => {
+          try {
+            const response = await fetch(
+              `${API_URL}/api/fighters/${id}/`,
+              {
+                method: "DELETE",
+              }
+            );
+
+            if (!response.ok) {
+              const data = await response.json();
+              Alert.alert("Error", JSON.stringify(data));
+              return;
+            }
+
+            await getFighters();
+          } catch {
+            Alert.alert("Error", "Could not connect to the server.");
+          }
+        },
+      },
+    ]
+  );
+}
+
   // Refreshes the fighter list whenever this page is opened
   useFocusEffect(
     useCallback(() => {
@@ -49,7 +91,7 @@ export default function FightersScreen() {
       <Text style={styles.title}>Fighters Roster</Text>
 
       <ScrollView>
-        {fighters.map((fighter) => (
+        {fighters.map((fighter) => ( // goes through the list of fighters and displays their information in a card format
           <View key={fighter.id} style={styles.card}>
             <Text style={styles.cardTitle}>{fighter.name}</Text>
 
@@ -62,7 +104,7 @@ export default function FightersScreen() {
             </Text>
 
             <Pressable
-              style={styles.button}
+              style={styles.button} // a button that navigates to the fighter's profile screen, passing the fighter's ID as a parameter.
               onPress={() =>
                 router.push({
                   pathname: "/fighter-profile",
@@ -72,15 +114,33 @@ export default function FightersScreen() {
             >
               <Text style={styles.buttonText}>View Profile</Text>
             </Pressable>
+            <Pressable
+              style={styles.button}
+              onPress={() =>
+                router.push({ // an button that navigates to the edit fighter screen, passing the fighter's ID as a parameter.
+                  pathname: "/edit-fighter",
+                  params: { id: fighter.id },
+                })
+              }
+            >
+              <Text style={styles.buttonText}>Edit Fighter</Text>
+            </Pressable>
+
+            <Pressable
+              style={styles.deleteButton} // a button that triggers the deleteFighter function, allowing the user to delete the fighter from the database.
+              onPress={() => deleteFighter(fighter.id)}
+            >
+              <Text style={styles.buttonText}>Delete Fighter</Text>
+            </Pressable>
           </View>
         ))}
 
-        {fighters.length === 0 && (
+        {fighters.length === 0 && ( // If there are no fighters in the database, display a message indicating that no fighters have been added yet.
           <Text style={styles.emptyText}>No fighters have been added yet.</Text>
         )}
 
         <Pressable
-          style={styles.button}
+          style={styles.button} // a button that navigates to the add fighter screen, allowing the user to add a new fighter to the database.
           onPress={() => router.push("/add-fighter")}
         >
           <Text style={styles.buttonText}>+ Add Fighter</Text>
@@ -128,4 +188,10 @@ const styles = StyleSheet.create({
     color: "#aaa",
     marginVertical: 15,
   },
+  deleteButton: {
+  backgroundColor: "#900",
+  padding: 10,
+  marginTop: 10,
+  alignItems: "center",
+},
 });

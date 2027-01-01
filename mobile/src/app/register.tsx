@@ -13,18 +13,21 @@ export default function RegisterScreen() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-
+// Function to handle user registration by sending a POST request to the Django backend with the provided details.
 async function register() {
   if (!firstName || !lastName || !email || !password || !confirmPassword) {
     Alert.alert("Error", "Please fill in all fields.");
     return;
   }
 
+  // Checks if the password and confirm password fields match. If they don't, an error alert is shown.
   if (password !== confirmPassword) {
     Alert.alert("Error", "Passwords do not match.");
     return;
   }
 
+  // Sends a POST request to the Django backend to create a new user account with the provided details. If successful,
+  // the user is redirected to the sign-in screen; otherwise, an error alert is shown.
   try {
     const response = await fetch("http://10.0.0.34:8000/api/register/", {
       method: "POST",
@@ -57,6 +60,7 @@ async function register() {
 }
 
 
+// Renders the Register screen with input fields for first name, last name, email, password, confirm password, a register button, and a link to the sign-in screen.
   return (
     <View style={styles.container}>
       <Text style={styles.logo}>MUAY<Text style={styles.red}>PRO</Text></Text>
@@ -120,6 +124,7 @@ async function register() {
   );
 }
 
+// Styles for the Register screen
 const styles = StyleSheet.create({
   container: {
     flex: 1,

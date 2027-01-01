@@ -9,12 +9,14 @@ export default function SignInScreen() {
   const [email, setEmail] = useState("Email:");
   const [password, setPassword] = useState("Password:");
 
+  // Function to handle user sign-in by sending a POST request to the Django backend with the provided email and password.
 async function signIn() {
   if (!email || !password) {
     Alert.alert("Error", "Please fill in all fields.");
     return;
   }
 
+  // Sends a POST request to the Django backend to authenticate the user with the provided email and password.
   try {
     const response = await fetch("http://10.0.0.34:8000/api/sign-in/", {
       method: "POST",
@@ -44,6 +46,7 @@ async function signIn() {
   }
 }
 
+// Renders the Sign In screen with input fields for email and password, a sign-in button, and a link to the registration screen.
   return (
     <View style={styles.container}>
       <Text style={styles.logo}>MUAY<Text style={styles.red}>PRO</Text></Text>
@@ -82,6 +85,7 @@ async function signIn() {
   );
 }
 
+// Styles for the Sign In screen
 const styles = StyleSheet.create({
   container: {
     flex: 1,

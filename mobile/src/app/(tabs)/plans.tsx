@@ -148,24 +148,25 @@ export default function AITrainingScreen() {
       "Are you sure you want to delete this training plan?",
       [
         {
-          text: "Cancel",
+          text: "Cancel", // alert button to cancel the deletion
           style: "cancel",
         },
         {
-          text: "Delete",
+          text: "Delete", // alert button to confirm the deletion
           style: "destructive",
+
           onPress: async () => {
-            const updatedPlans = savedPlans.filter(
-              (item) => item.id !== selectedPlanId
+            const updatedPlans = savedPlans.filter( // creates a new array of saved plans that excludes the plan with the selectedPlanId, 
+              (item) => item.id !== selectedPlanId // effectively deleting it from the list.
             );
 
             try {
-              await AsyncStorage.setItem(
+              await AsyncStorage.setItem( // updates the local storage with the new list of saved plans, ensuring that the deleted plan is no longer stored.
                 "trainingPlans",
-                JSON.stringify(updatedPlans)
+                JSON.stringify(updatedPlans) // converts the updatedPlans array into a JSON string and saves it to local storage under the key "trainingPlans"
               );
 
-              setSavedPlans(updatedPlans);
+              setSavedPlans(updatedPlans); // updates the state of savedPlans to reflect the new list of plans after deletion, ensuring that the UI reflects the change.
               goBack();
             } catch {
               Alert.alert("Error", "Could not delete plan.");
@@ -176,7 +177,7 @@ export default function AITrainingScreen() {
     );
   }
 
-  // Display the selected saved plan
+  // Display the selected saved plan and options to delete or go back to the main planner
   if (viewingSaved) {
     return (
       <View style={styles.container}>
@@ -258,16 +259,18 @@ export default function AITrainingScreen() {
           onChangeText={setDays}
         />
 
+          // Button to generate the training plan 
         <Pressable
           style={styles.button}
           onPress={generatePlan}
           disabled={loading}
         >
-          <Text style={styles.buttonText}>
+          <Text style={styles.buttonText}> 
             {loading ? "Generating..." : "Generate Plan"}
           </Text>
-        </Pressable>
+        </Pressable> 
 
+          // Display the generated plan and option to save it if a plan has been generated
         {plan !== "" && (
           <>
             <Text style={styles.plan}>{plan}</Text>
@@ -280,11 +283,11 @@ export default function AITrainingScreen() {
 
         <Text style={styles.label}>Saved Training Plans</Text>
 
-        {savedPlans.length === 0 && (
+        {savedPlans.length === 0 && ( // If there are no saved plans, display a message indicating that no plans have been saved yet.
           <Text style={styles.emptyText}>No saved plans yet.</Text>
         )}
 
-        {savedPlans.map((item) => (
+        {savedPlans.map((item) => ( // goes through each saved plan and creates a button for it
           <Pressable
             key={item.id}
             style={styles.button}
@@ -294,6 +297,7 @@ export default function AITrainingScreen() {
             ID: {item.id}
           </Text>
 
+          // Display the name and goal of the saved plan on the button
           <Text style={styles.buttonText}>
             {item.name} - {item.goal}
           </Text>
@@ -304,6 +308,7 @@ export default function AITrainingScreen() {
   );
 }
 
+// Styles for the training planner screen
 const styles = StyleSheet.create({
   container: {
     flex: 1,
